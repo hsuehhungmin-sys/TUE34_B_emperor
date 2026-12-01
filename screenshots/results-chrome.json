@@ -1,0 +1,227 @@
+[
+ {
+  "name": "開場可跳過（≤3.5 秒）",
+  "ok": true,
+  "detail": "330 ms"
+ },
+ {
+  "name": "初始：2 人、第 1 回合、小丑換牌階段",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "初始手牌＝小丑＋4 平民",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "電腦在回合開始就已鎖牌（只公開「已鎖」）",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "小丑面板出現",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "畫面與 Flask 一致：開局",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "版本說明列出暫行規則",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "規則含克制表",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "小丑牌交給對手、技能已用",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "私密紀錄只寫自己換到什麼",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "畫面與 Flask 一致：小丑換牌後",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "快速連點只送出一次鎖牌",
+  "ok": true,
+  "detail": "1 次"
+ },
+ {
+  "name": "攤牌後顯示互剋圖示",
+  "ok": true,
+  "detail": "皇帝 剋 小丑"
+ },
+ {
+  "name": "雙人模式只顯示雙人計分卡",
+  "ok": true,
+  "detail": "scoreboard:duel"
+ },
+ {
+  "name": "第 1 回合計分與互剋表一致",
+  "ok": true,
+  "detail": "皇帝/小丑 {\"0\":100,\"1\":0}"
+ },
+ {
+  "name": "畫面上的互剋字樣與伺服器一致",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "畫面與 Flask 一致：第 1 回合後",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "沒有洩漏已鎖牌面",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "跳過動畫後立即可操作",
+  "ok": true,
+  "detail": "4 ms"
+ },
+ {
+  "name": "畫面與 Flask 一致：跳過動畫後",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "關閉自動運鏡時事件不切鏡",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "過時版本被拒絕",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "五回合各計一次",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "總分＝各回合加總",
+  "ok": true,
+  "detail": "300/200"
+ },
+ {
+  "name": "結算面板顯示排名與每回合",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "畫面與 Flask 一致：終局棋面",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "重開後回到初始狀態",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "畫面與 Flask 一致：重開後",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "交棒遮罩時沒有任何私密資料",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "交棒後只看到 阿奴 的手牌",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "交棒後只看到 阿皇 的手牌",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "交棒後只看到 阿騎 的手牌",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "三人模式三方互吃只顯示三方計分卡",
+  "ok": true,
+  "detail": "scoreboard:cycle"
+ },
+ {
+  "name": "三方互吃特殊計分：奴隸 500／皇帝 100／騎士 200",
+  "ok": true,
+  "detail": "500,100,200"
+ },
+ {
+  "name": "結果文字標示三方互吃",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "三人局完成五回合",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "2 對 2：隊伍正確",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "窄螢幕沒有橫向捲動",
+  "ok": true,
+  "detail": "390px"
+ },
+ {
+  "name": "窄螢幕鎖牌按鈕可見可按",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "2 對 2 只顯示陣營計分卡",
+  "ok": true,
+  "detail": "scoreboard:team"
+ },
+ {
+  "name": "2 對 2 完成並以隊伍分判勝",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "窄螢幕重開成功",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "畫面與 Flask 一致：窄螢幕重開後",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "沒有 JavaScript 錯誤",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "API 回應沒有洩漏",
+  "ok": true,
+  "detail": ""
+ }
+]

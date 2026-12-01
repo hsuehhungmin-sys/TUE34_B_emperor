@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>皇帝遊戲 3D｜宮廷密封對決</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<script type="importmap">{"imports": {"three": "{{ url_for('static', filename='vendor/three.module.min.js') }}"}}</script>
+</head>
+<body>
+<div id="app">
+  <section id="stage" aria-label="3D 宮廷揭牌臺">
+    <canvas id="gl" tabindex="0" aria-label="3D 宮廷揭牌臺畫面；選牌與確認請用右側面板或鍵盤"></canvas>
+    <div id="labels" aria-hidden="true"></div>
+    <div id="topbar">
+      <span id="roundchip" class="chip">第 – / 5 回合</span>
+      <span id="phase" class="chip" role="status" aria-live="polite">載入中…</span>
+    </div>
+    <div id="camctl" role="toolbar" aria-label="鏡頭">
+      <button data-view="full" title="全景（Q）">全景</button>
+      <button data-view="play" class="on" title="遊玩視角（W）">遊玩</button>
+      <button data-view="top" title="俯視（E）">俯視</button>
+      <label class="tog" title="自動運鏡（C）"><input type="checkbox" id="autocam" checked> 自動運鏡</label>
+    </div>
+    <button id="skip" hidden title="跳過動畫（S）">跳過動畫 ⏭</button>
+    <div id="toast" role="alert" hidden></div>
+    <div id="introskip" hidden>點一下或按任意鍵跳過開場</div>
+  </section>
+
+  <aside id="panel">
+    <header>
+      <h1>皇帝遊戲 <small>3D</small></h1>
+      <p class="sub">身分牌互剋・秘密同時出牌・五回合計分</p>
+    </header>
+    <div class="card next">
+      <div class="label">下一步</div>
+      <div id="nexttext">—</div>
+      <div id="handbox" hidden>
+        <div class="label sm">我的手牌（只有你看得到）<span id="mefac"></span></div>
+        <div id="hand" role="listbox" aria-label="我的手牌"></div>
+        <button id="lockbtn" class="primary" disabled>確認鎖牌</button>
+      </div>
+      <div id="jokerbox" hidden>
+        <div class="label sm">小丑換牌（每局一次，出牌前）</div>
+        <div class="step">① 交換對象</div>
+        <div id="jtargets" class="btnrow"></div>
+        <div class="step">② 從對方牌背盲選一張</div>
+        <div id="jslots" class="btnrow"></div>
+        <div class="btnrow">
+          <button id="jgo" class="primary" disabled>發動換牌</button>
+          <button id="jskip">這回合不換</button>
+        </div>
+      </div>
+      <div class="hint">鍵盤：←/→ 選牌、Enter 鎖牌、Q/W/E 視角、C 自動運鏡、S 跳過動畫</div>
+    </div>
+    <div class="card">
+      <div class="label">本回合結果</div>
+      <div id="effect" aria-live="polite">—</div>
+    </div>
+    <div class="card">
+      <div class="label">玩家與分數 <span id="modelabel"></span></div>
+      <div id="teams"></div>
+      <ol id="players"></ol>
+    </div>
+    <div class="card" id="notescard" hidden>
+      <div class="label">我的私密紀錄</div>
+      <ul id="notes"></ul>
+    </div>
+    <div class="card">
+      <div class="label">各回合紀錄</div>
+      <div id="histwrap"><table id="hist"></table></div>
+    </div>
+    <div class="card">
+      <div class="label">公開紀錄</div>
+      <ul id="log"></ul>
+    </div>
+    <div class="card row">
+      <button id="btn-rules">規則與克制表</button>
+      <button id="btn-version">版本說明</button>
+      <button id="btn-restart">重新開局</button>
+      <button id="btn-setup">換模式／名字</button>
+    </div>
+    <div class="card row settings">
+      <label>播放速度
+        <select id="speed"><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="3">3×</option><option value="8">8×</option></select>
+      </label>
+      <label class="tog"><input type="checkbox" id="lowpower"> 低效能模式</label>
+    </div>
+    <footer id="ver"></footer>
+  </aside>
+</div>
+
+<div id="mask" hidden>
+  <div class="maskbox">
+    <div class="seal">封</div>
+    <h2 id="masktitle">請交棒</h2>
+    <p id="masktext"></p>
+    <p class="small">其他人請轉開視線。按下後才會顯示這位玩家的手牌。</p>
+    <button id="maskgo" class="primary big">開啟我的畫面</button>
+  </div>
+</div>
+
+<dialog id="setup">
+  <form method="dialog" id="setupform">
+    <h2>開新的一局</h2>
+    <fieldset class="modes">
+      <legend>模式</legend>
+      <label><input type="radio" name="mode" value="duel" checked> 雙人對決（2 人）</label>
+      <label><input type="radio" name="mode" value="trio"> 三人混戰（3 人，含三方互吃計分）</label>
+      <label><input type="radio" name="mode" value="team"> 2 對 2 陣營戰（4 人）</label>
+    </fieldset>
+    <div id="seats"></div>
+    <p class="small">陣營由伺服器隨機分配（皇帝、騎士、奴隸、小丑）。只有一位真人時不需交棒；多位真人同機輪流會出現交棒遮罩。</p>
+    <div class="btnrow end">
+      <button value="cancel" id="setupcancel" formnovalidate>取消</button>
+      <button value="ok" class="primary" id="setupgo">開始</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="rulesdlg">
+  <h2>規則與克制表</h2>
+  <div id="rulesbody"></div>
+  <form method="dialog"><button class="primary">關閉</button></form>
+</dialog>
+
+<dialog id="versiondlg">
+  <h2>版本說明（暫行規則）</h2>
+  <div id="versionbody"></div>
+  <form method="dialog"><button class="primary">關閉</button></form>
+</dialog>
+
+<dialog id="result">
+  <h2 id="resulthead">結算</h2>
+  <div id="resultbody"></div>
+  <div class="btnrow end">
+    <button id="resultview">看最終棋面</button>
+    <button id="resultsetup">換模式</button>
+    <button id="resultrestart" class="primary">再來一局</button>
+  </div>
+</dialog>
+
+<script>window.EMPEROR_TEST = {{ 'true' if test_mode else 'false' }};</script>
+<script type="module" src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
